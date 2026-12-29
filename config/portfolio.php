@@ -250,6 +250,21 @@ return [
         'lead' => 'Recent AI application work, followed by systems built for government, healthcare and non-profit organizations.',
         'items' => [
             [
+                'title' => 'Land Registry AI Assistant',
+                'description' => 'A chat assistant that lets county land staff look up owners, plots and balances in plain language instead of searching through records. The AI model can only request a fixed set of read-only lookups, and the existing Laravel land records system checks the staff member\'s permissions on every one.',
+                'category' => 'AI application · Government land records',
+                'technologies' => ['React', 'Python', 'FastAPI', 'OpenAI API', 'Laravel', 'SQLAlchemy', 'SQLite'],
+                'flow' => [
+                    ['title' => 'Plain-language question', 'detail' => 'Staff type an ID number, payment code or group registration number'],
+                    ['title' => 'Controlled lookup', 'detail' => 'The model picks a tool, and FastAPI validates it and calls the Laravel API'],
+                    ['title' => 'Answer from live records', 'detail' => 'Plots, balances and group members come back in the chat'],
+                ],
+                'url' => null,
+                'github' => 'https://github.com/ibrahimkhalif5/Land_registry_AI_Assistant',
+                'featured' => true,
+                'screenshot' => null,
+            ],
+            [
                 'title' => 'Guelph Solar AI Field-Support Assistant',
                 'description' => 'A RAG application that helps solar technicians find answers in technical documents, with source and page citations. Administrators manage accounts, approved documents and question analytics.',
                 'category' => 'AI application · Student team project',

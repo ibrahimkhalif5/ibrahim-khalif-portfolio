@@ -316,6 +316,21 @@ h3 {
     font-size: 1.1rem;
 }
 
+.feature-gallery {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+}
+
+.feature-gallery .gallery-main { border-bottom: 0; }
+
+.feature-gallery .gallery-main img {
+    object-position: top;
+    transform: none;
+}
+
 /* Project grid */
 .project-grid {
     display: grid;
@@ -526,6 +541,7 @@ h3 {
     .hero-grid,
     .feature,
     .project-grid,
+    .feature-gallery,
     .job,
     .schools,
     .about,

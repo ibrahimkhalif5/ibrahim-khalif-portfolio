@@ -11,7 +11,7 @@ return [
             ['label' => 'Experience', 'value' => 'Mandera County Government', 'detail' => 'Revenue, land registry and hospital systems'],
             ['label' => 'Completed', 'value' => 'Master of Information Technology', 'detail' => 'INTI International University, Malaysia'],
             ['label' => 'Studying', 'value' => 'Software Engineering with AI', 'detail' => 'Centennial College'],
-            ['label' => 'Based in Toronto', 'value' => 'Open to international and remote roles', 'detail' => null],
+            ['label' => 'Available for hire', 'value' => 'Software, full-stack and AI roles', 'detail' => 'Toronto-based, open to remote and international'],
         ],
         'summary' => "I've spent my career designing, building, and supporting software systems that run real organizations: county revenue platforms, hospital systems, land registries, and government web platforms. Now I'm building AI applications on that foundation, with a focus on retrieval-augmented generation (RAG).",
         'about_intro' => "I'm an ICT professional and software developer based in Toronto, currently studying Software Engineering with AI at Centennial College. I design, develop, deploy, and support software systems, mostly backend heavy web applications that need to work reliably in production.",

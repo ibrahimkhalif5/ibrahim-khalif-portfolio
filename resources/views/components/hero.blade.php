@@ -6,7 +6,7 @@
             <p class="hero-summary">{{ config('portfolio.personal.summary') }}</p>
             <div class="actions">
                 <a href="#projects" class="button button-primary">View projects</a>
-                <a href="{{ asset(config('portfolio.personal.resume_url')) }}" download class="button">Download {{ config('portfolio.personal.resume_label') }}</a>
+                <a href="{{ asset(config('portfolio.personal.resume_url')) }}" target="_blank" rel="noopener" class="button">View {{ config('portfolio.personal.resume_label') }}</a>
             </div>
         </div>
 

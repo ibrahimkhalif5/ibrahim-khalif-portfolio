@@ -316,20 +316,261 @@ h3 {
     font-size: 1.1rem;
 }
 
-.feature-gallery {
-    display: grid;
+/* Project details behind "Read more" */
+.more {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--line);
+    border-top: 1px solid var(--line);
 }
 
-.feature-gallery .gallery-main { border-bottom: 0; }
+.more summary,
+.more-collapse {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 6px;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
 
-.feature-gallery .gallery-main img {
+.more summary {
+    margin: 24px 40px;
+    list-style: none;
+}
+
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover,
+.more-collapse:hover { background: var(--ink); }
+
+.more-close,
+.more[open] .more-open { display: none; }
+.more[open] .more-close { display: inline; }
+
+.more-body { padding: 16px 40px 40px; }
+.more-body section + section { margin-top: 52px; }
+
+.more h4,
+.job h4 {
+    margin-bottom: 14px;
+    color: var(--ink);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.more h5 {
+    margin-bottom: 18px;
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.more-pair,
+.challenges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 56px;
+}
+
+.more-columns {
+    columns: 2;
+    column-gap: 56px;
+}
+
+.more-columns li { break-inside: avoid; }
+
+.more-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.more-gallery .gallery-main {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.more-gallery .gallery-main img {
     object-position: top;
     transform: none;
 }
+
+/* Architecture diagram */
+.diagram {
+    margin-bottom: 24px;
+    padding: 32px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--on-ink);
+}
+
+.layer {
+    display: flex;
+    gap: 44px;
+}
+
+.layer-main,
+.layer-beside {
+    flex: 1.9;
+    padding: 18px;
+    border: 1px solid #41618f;
+    border-radius: 8px;
+}
+
+.layer-beside {
+    position: relative;
+    flex: 1;
+}
+
+.layer-beside::before {
+    content: '↔';
+    position: absolute;
+    top: 50%;
+    left: -44px;
+    width: 43px;
+    color: var(--mint);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-align: center;
+    transform: translateY(-50%);
+}
+
+.layer-name {
+    margin-bottom: 12px;
+    color: var(--mint);
+    font-weight: 600;
+}
+
+.parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+}
+
+.parts-chain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+}
+
+.parts li {
+    position: relative;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--ink-raised);
+    line-height: 1.4;
+}
+
+.parts-chain li:not(:last-child)::after {
+    content: '↓';
+    position: absolute;
+    bottom: -26px;
+    left: 0;
+    width: 100%;
+    color: var(--mint);
+    text-align: center;
+}
+
+.parts strong {
+    display: block;
+    color: #fff;
+}
+
+.parts .planned {
+    border: 1px dashed var(--mint);
+    background: transparent;
+}
+
+.more em {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.diagram em { color: var(--mint); }
+
+.layer-link {
+    padding-block: 10px;
+    color: #fff;
+    text-align: center;
+}
+
+.layer-link::after {
+    content: '↓';
+    display: block;
+    color: var(--mint);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.diagram figcaption {
+    margin-top: 22px;
+    color: var(--on-ink);
+}
+
+/* Workflow */
+.lanes-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 56px;
+}
+
+.lanes:not(.lanes-split) .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 40px;
+}
+
+.steps li {
+    position: relative;
+    padding-left: 50px;
+}
+
+.lanes-split .steps li + li { margin-top: 22px; }
+
+.steps li::before {
+    content: attr(data-step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 700;
+    line-height: 34px;
+    text-align: center;
+}
+
+.steps .planned::before {
+    border: 2px dashed var(--teal);
+    background: transparent;
+    color: var(--teal);
+    line-height: 30px;
+}
+
+.steps strong { display: block; color: var(--ink); }
+.challenges dt { margin-bottom: 4px; color: var(--ink); font-weight: 700; }
+
+.stack div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.stack dt { color: var(--ink); font-weight: 600; }
+.stack .tags { margin-top: 0; }
+.more-collapse { margin-top: 40px; }
 
 /* Project grid */
 .project-grid {
@@ -364,6 +605,7 @@ h3 {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    object-position: left top;
     transform: scale(1.06);
 }
 
@@ -387,6 +629,9 @@ h3 {
 
 .job-head p { margin-top: 8px; }
 .job-head h3 { font-size: 1.5rem; }
+.job-summary { margin-bottom: 28px; font-size: 1.1rem; }
+.job h4 { font-size: 1.15rem; }
+.job .bullets { margin-bottom: 28px; }
 
 .bullets {
     padding-left: 20px;
@@ -541,7 +786,11 @@ h3 {
     .hero-grid,
     .feature,
     .project-grid,
-    .feature-gallery,
+    .more-pair,
+    .more-gallery,
+    .challenges,
+    .lanes-split,
+    .lanes:not(.lanes-split) .steps,
     .job,
     .schools,
     .about,
@@ -554,6 +803,15 @@ h3 {
     .about { gap: 40px; }
     .feature-body, .flow { padding: 28px 24px; }
     .project-body { padding: 22px 24px 26px; }
+
+    .more summary { margin: 20px 24px; }
+    .more-body { padding: 8px 24px 28px; }
+    .more-columns { columns: 1; }
+    .diagram { padding: 18px 14px; }
+    .layer { flex-direction: column; gap: 40px; }
+    .layer-main, .layer-beside { padding: 14px; }
+    .layer-beside::before { content: '↕'; top: -21px; left: 0; width: 100%; }
+    .stack div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

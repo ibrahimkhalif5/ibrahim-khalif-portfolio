@@ -40,14 +40,8 @@
                     @endforeach
                 </ol>
             @endif
-            @if($images)
-                <div class="gallery feature-gallery">
-                    @foreach($images as $image)
-                        <button type="button" class="gallery-main" data-gallery-open data-index="{{ $loop->index }}" aria-label="Enlarge {{ $project['title'] }} screenshot {{ $loop->iteration }}">
-                            <img src="{{ asset($image) }}" data-full="{{ asset($image) }}" alt="{{ $project['title'] }} screenshot {{ $loop->iteration }}" loading="lazy" width="1600" height="900">
-                        </button>
-                    @endforeach
-                </div>
+            @if($details = config('project_details.' . Illuminate\Support\Str::slug($project['title'])))
+                <x-project-details :project="$project" :details="$details" :images="$images" />
             @endif
         </article>
     @endforeach

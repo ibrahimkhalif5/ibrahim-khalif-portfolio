@@ -6,7 +6,7 @@ return [
         'short_name' => 'Ibrahim',
         'email' => 'ibrahimkhalif5@gmail.com',
         'tagline' => 'I build software systems that solve real world problems.',
-        'role_line' => 'Full-Stack Software Developer and AI Application Developer',
+        'role_line' => 'ICT Professional, Software Developer and AI Application Developer',
         'facts' => [
             ['label' => 'Experience', 'value' => 'Mandera County Government', 'detail' => 'Revenue, land registry and hospital systems'],
             ['label' => 'Completed', 'value' => 'Master of Information Technology', 'detail' => 'INTI International University, Malaysia'],
@@ -69,24 +69,42 @@ return [
     ],
 
     'experience' => [
-        'lead' => "Production software that runs real organizations. My experience spans the design, development, and operation of systems relied on daily by public institutions, where correctness, reliability, and security are non negotiable.",
+        'lead' => 'I have managed, developed and supported the systems a county government relies on for revenue, land records, healthcare and public information.',
         'items' => [
 
             [
                 'role' => 'Assistant Director – ICT Systems and Applications',
                 'company' => 'Mandera County Government',
                 'department' => 'Department of Revenue Services',
-                'period' => null,
-                'bullets' => [
-                    'Managed and supported county wide ICT systems, ensuring reliability across revenue collection, land registry, and municipal operations',
-                    'Contributed to the development of the county revenue management system, using Laravel and Vue.js to streamline tax collection and reporting',
-                    'Deployed and configured POS terminals for revenue collection points, integrating M-Pesa and USSD payment channels',
-                    'Administered databases and applications, managing MySQL instances serving government operations',
-                    'Built and maintained government web platforms for internal operations and public facing services',
-                    'Provided technical support, user training, and troubleshooting for county staff across departments',
-                    'Integrated third party payment systems and REST APIs to connect revenue operations with financial infrastructure',
+                'period' => '2020 – August 2026',
+                'summary' => 'Managed, supported and improved the applications and databases used across the county, with a focus on moving revenue collection from manual records to computerized workflows.',
+                'groups' => [
+                    'Revenue systems and automation' => [
+                        'Contributed to the development, administration and improvement of the County Revenue Management System',
+                        'Supported the move from manual revenue records to computerized workflows, improving how transactions are recorded and tracked',
+                        'Monitored, reconciled and verified transactions to identify incorrect entries, duplicates, missing records and other discrepancies',
+                        'Followed up and helped correct transaction issues, improving data accuracy and accountability',
+                        'Improved management access to revenue reports and operational information',
+                    ],
+                    'Database and application administration' => [
+                        'Managed and maintained MySQL and other application databases behind county services',
+                        'Monitored data integrity, system availability and application performance',
+                        'Supported data validation, backup and recovery',
+                        'Administered government applications and their supporting infrastructure',
+                    ],
+                    'Systems integration and development' => [
+                        'Developed and maintained applications with Laravel, PHP, Vue.js, JavaScript, MySQL and REST APIs',
+                        'Supported M-Pesa, USSD, banking and other payment integrations, and configured POS terminals at revenue collection points',
+                        'Maintained the revenue system, Land Registry, County Assembly website and hospital EMR',
+                        'Coordinated system improvements and resolved technical faults',
+                    ],
+                    'ICT leadership and operations' => [
+                        'Coordinated technical support and user training for staff across departments',
+                        'Worked with departmental teams to improve business processes through technology',
+                        'Supported the reliability, security and continuity of government systems',
+                    ],
                 ],
-                'technologies' => ['Laravel', 'Vue.js', 'PHP', 'MySQL', 'JavaScript', 'REST APIs', 'POS Systems', 'Cloud Deployment'],
+                'technologies' => ['Laravel', 'PHP', 'Vue.js', 'JavaScript', 'MySQL', 'REST APIs', 'M-Pesa', 'USSD', 'POS Systems'],
             ],
         ],
     ],
@@ -135,6 +153,7 @@ return [
                 'skills' => [
                     ['name' => 'PHP', 'url' => null],
                     ['name' => 'JavaScript', 'url' => null],
+                    ['name' => 'TypeScript', 'url' => null],
                     ['name' => 'Python', 'url' => 'https://python.org'],
                     ['name' => 'SQL', 'url' => null],
                     ['name' => 'HTML', 'url' => null],
@@ -170,6 +189,8 @@ return [
                     ['name' => 'Node.js', 'url' => 'https://nodejs.org'],
                     ['name' => 'Axios', 'url' => null],
                     ['name' => 'Laravel API', 'url' => null],
+                    ['name' => 'Google APIs and OAuth 2.0', 'url' => null],
+                    ['name' => 'Payment integrations (M-Pesa, USSD)', 'url' => null],
                     ['name' => 'Django REST Framework', 'url' => null],
                 ],
             ],
@@ -266,9 +287,9 @@ return [
             ],
             [
                 'title' => 'Guelph Solar AI Field-Support Assistant',
-                'description' => 'A RAG application that helps solar technicians find answers in technical documents, with source and page citations. Administrators manage accounts, approved documents and question analytics.',
+                'description' => 'An AI field-support assistant that answers solar technicians\' questions from approved installation and maintenance manuals. It uses retrieval-augmented generation (RAG) and shows the source document and page behind each answer.',
                 'category' => 'AI application · Student team project',
-                'technologies' => ['React', 'TypeScript', 'Python', 'FastAPI', 'ChromaDB', 'OpenAI API'],
+                'technologies' => ['React', 'TypeScript', 'Python', 'FastAPI', 'ChromaDB', 'SQLite', 'OpenAI API', 'Google Drive API'],
                 'flow' => [
                     ['title' => 'Approved documents', 'detail' => 'Installation and service manuals are read and indexed'],
                     ['title' => 'Semantic search', 'detail' => 'A technician\'s question is matched to the relevant passages'],
@@ -281,13 +302,13 @@ return [
             ],
             [
                 'title' => 'ParentSOS',
-                'description' => 'A MERN application exploring email analysis, calendar integration and AI-assisted information processing, so family information is easier to keep track of.',
+                'description' => 'A parent support platform that brings family details, Google Calendar events and Gmail connections into one shared household dashboard. AI email summaries are planned for the next stage.',
                 'category' => 'Prototype · Team project',
-                'technologies' => ['React', 'Node.js', 'Express', 'MongoDB', 'Gmail API', 'Google Calendar API'],
+                'technologies' => ['React', 'Node.js', 'Express', 'TypeScript', 'MongoDB', 'Google OAuth 2.0', 'Gmail API', 'Google Calendar API'],
                 'flow' => [
-                    ['title' => 'Family email', 'detail' => 'A user connects Gmail and chooses which senders matter'],
-                    ['title' => 'Key information', 'detail' => 'Exploring AI to pick out dates and details'],
-                    ['title' => 'Shared calendar', 'detail' => 'Events are managed through Google Calendar'],
+                    ['title' => 'Connect accounts', 'detail' => 'A parent links Gmail and Google Calendar and chooses what to include'],
+                    ['title' => 'Share a household', 'detail' => 'Family profiles are managed together with a co-parent'],
+                    ['title' => 'See what is coming up', 'detail' => 'The dashboard shows events from the selected calendars'],
                 ],
                 'url' => null,
                 'github' => null,

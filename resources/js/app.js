@@ -30,6 +30,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Close project details from the bottom and return to the project
+    document.querySelectorAll('[data-collapse]').forEach(button => {
+        button.addEventListener('click', () => {
+            const details = button.closest('details');
+            details.open = false;
+            details.closest('article').scrollIntoView({ block: 'start' });
+            details.querySelector('summary').focus({ preventScroll: true });
+        });
+    });
+
     // Project gallery lightbox
     const galleries = document.querySelectorAll('.gallery');
     if (galleries.length) {

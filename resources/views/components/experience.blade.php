@@ -12,11 +12,15 @@
                 @endif
             </div>
             <div>
-                <ul class="bullets">
-                    @foreach($item['bullets'] as $bullet)
-                        <li>{{ $bullet }}</li>
-                    @endforeach
-                </ul>
+                <p class="job-summary">{{ $item['summary'] }}</p>
+                @foreach($item['groups'] as $heading => $bullets)
+                    <h4>{{ $heading }}</h4>
+                    <ul class="bullets">
+                        @foreach($bullets as $bullet)
+                            <li>{{ $bullet }}</li>
+                        @endforeach
+                    </ul>
+                @endforeach
                 <x-tags :items="$item['technologies']" />
             </div>
         </article>

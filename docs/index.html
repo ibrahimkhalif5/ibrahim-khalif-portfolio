@@ -34,7 +34,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
     <link href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,500,600,700,800" rel="stylesheet" />
 
-    <link rel="preload" as="style" href="build/assets/app-BvnWh1kG.css" /><link rel="modulepreload" as="script" href="build/assets/app-Bcw85kaZ.js" /><link rel="stylesheet" href="build/assets/app-BvnWh1kG.css" /><script type="module" src="build/assets/app-Bcw85kaZ.js"></script></head>
+    <link rel="preload" as="style" href="build/assets/app-33ysJBZn.css" /><link rel="modulepreload" as="script" href="build/assets/app-Um12tNbB.js" /><link rel="stylesheet" href="build/assets/app-33ysJBZn.css" /><script type="module" src="build/assets/app-Um12tNbB.js"></script></head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
 
@@ -58,7 +58,7 @@
     <div class="wrap hero-grid">
         <div>
             <h1>Ibrahim Khalif</h1>
-            <p class="hero-role">Full-Stack Software Developer and AI Application Developer</p>
+            <p class="hero-role">ICT Professional, Software Developer and AI Application Developer</p>
             <p class="hero-summary">I&#039;ve spent my career designing, building, and supporting software systems that run real organizations: county revenue platforms, hospital systems, land registries, and government web platforms. Now I&#039;m building AI applications on that foundation, with a focus on retrieval-augmented generation (RAG).</p>
             <div class="actions">
                 <a href="#projects" class="button button-primary">View projects</a>
@@ -133,7 +133,45 @@
                             <span>Plots, balances and group members come back in the chat</span>
                         </li>
                                     </ol>
-                                        <div class="gallery feature-gallery">
+                                        <details class="more">
+    <summary><span class="more-open">Read more<span class="sr-only"> about Land Registry AI Assistant</span></span><span class="more-close">Show less</span></summary>
+
+    <div class="more-body">
+        <section>
+            <h4>Overview</h4>
+            <div class="prose">
+                                    <p>The Land Registry AI Assistant lets county land staff work with the registry through conversation instead of moving between search screens. They type a question, and the assistant finds the right record and answers from live data.</p>
+                                    <p>It is a separate application built around an existing Laravel land records system. The new parts handle conversation and AI, while the registry keeps control of its own data and rules.</p>
+                            </div>
+        </section>
+
+        <section class="more-pair">
+            <div>
+                <h4>The problem</h4>
+                <p>Answering a simple land question can mean several searches: find the owner, open their plots, then check the balance on each one. Staff also have to know which screen accepts which type of identifier.</p>
+            </div>
+            <div>
+                <h4>The solution</h4>
+                <p>Staff ask in plain language and give whichever identifier they have. The assistant recognises its type, chains the lookups together and returns one readable answer.</p>
+            </div>
+        </section>
+
+                    <section>
+                <h4>What staff can ask about</h4>
+                <ul class="bullets more-columns">
+                                            <li>Registered plots held by a person, group or community</li>
+                                            <li>Plot details, including size, location, land use, tenure and legal status</li>
+                                            <li>Ownership, including from a plot&#039;s payment code</li>
+                                            <li>Land balances for one plot or across all of an owner&#039;s plots</li>
+                                            <li>Members of a group or community</li>
+                                            <li>Records found by national ID, passport, birth or death certificate, payment code or registration number</li>
+                                    </ul>
+            </section>
+        
+        
+                    <section>
+                <h4>Screenshots</h4>
+                <div class="gallery more-gallery">
                                             <button type="button" class="gallery-main" data-gallery-open data-index="0" aria-label="Enlarge Land Registry AI Assistant screenshot 1">
                             <img src="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/land-registry-ai-assistant.webp" data-full="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/land-registry-ai-assistant.webp" alt="Land Registry AI Assistant screenshot 1" loading="lazy" width="1600" height="900">
                         </button>
@@ -141,19 +179,215 @@
                             <img src="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/land-registry-ai-assistant-1.webp" data-full="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/land-registry-ai-assistant-1.webp" alt="Land Registry AI Assistant screenshot 2" loading="lazy" width="1600" height="900">
                         </button>
                                     </div>
+            </section>
+        
+        <section>
+            <h4>Architecture</h4>
+            <figure class="diagram">
+                                    <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Browser</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>React frontend</strong>
+                                        <span>Staff sign-in, chat and conversation history</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                            <p class="layer-link">Question, with an HttpOnly session cookie</p>
+                                                        <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Python AI backend</p>
+                            <ul class="parts parts-chain">
+                                                                    <li class="">
+                                        <strong>FastAPI</strong>
+                                        <span>Receives requests and checks the staff session</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>LandRegistryAssistant</strong>
+                                        <span>Manages the conversation and the AI tool loop</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>ToolExecutor</strong>
+                                        <span>Validates arguments and runs registered tools only</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>LandRegistryService</strong>
+                                        <span>Turns each tool into registry operations</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                                    <div class="layer-beside">
+                                <p class="layer-name">Used by this layer</p>
+                                <ul class="parts">
+                                                                            <li class="">
+                                            <strong>OpenAI Responses API</strong>
+                                            <span>Interprets the question and chooses a tool</span>
+                                        </li>
+                                                                            <li class="">
+                                            <strong>SQLite and SQLAlchemy</strong>
+                                            <span>Store conversations and messages</span>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                            </div>
+                                            <p class="layer-link">API request with a service key and staff token</p>
+                                                        <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Existing registry system</p>
+                            <ul class="parts parts-chain">
+                                                                    <li class="">
+                                        <strong>Laravel Land Registry API</strong>
+                                        <span>Applies permissions and business rules</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Land Registry database</strong>
+                                        <span>MySQL, the source of truth</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                                    <figcaption>The AI application never connects to the registry database. Every lookup goes through the Laravel API.</figcaption>
+            </figure>
+            <div class="prose">
+                                    <p>Keeping the AI layer apart from the registry is the central design decision. Laravel already holds the permissions, balance calculations and business rules, so the Python service calls them instead of copying them.</p>
+                                    <p>The model has no database access and cannot run code. It can request one of five read-only tools, and the backend decides whether that request is valid.</p>
+                            </div>
+        </section>
+
+        <section>
+            <h4>From question to answer</h4>
+                        <div class="lanes">
+                                    <div>
+                                                <ol class="steps" start="1">
+                                                            <li class="" data-step="1">
+                                    <strong>Staff member asks</strong>
+                                    <span>For example, which plots belong to a payment code.</span>
+                                </li>
+                                                            <li class="" data-step="2">
+                                    <strong>Model chooses a tool</strong>
+                                    <span>OpenAI returns a structured request with an identifier and its type.</span>
+                                </li>
+                                                            <li class="" data-step="3">
+                                    <strong>Backend validates it</strong>
+                                    <span>ToolExecutor rejects unknown tools and malformed arguments.</span>
+                                </li>
+                                                            <li class="" data-step="4">
+                                    <strong>Laravel answers</strong>
+                                    <span>The API checks the staff member&#039;s permissions and returns structured records.</span>
+                                </li>
+                                                            <li class="" data-step="5">
+                                    <strong>Model may continue</strong>
+                                    <span>The owner&#039;s ID from the first result is used to request plots or balances.</span>
+                                </li>
+                                                            <li class="" data-step="6">
+                                    <strong>Answer is saved and shown</strong>
+                                    <span>The reply appears in the chat and is stored in the conversation history.</span>
+                                </li>
+                                                    </ol>
+                    </div>
+                            </div>
+        </section>
+
+        <section>
+            <h4>Technical challenges and solutions</h4>
+            <dl class="challenges">
+                                    <div>
+                        <dt>Coordinating several tools</dt>
+                        <dd>One question often needs a landowner search, then plots, then balances. The assistant loops until the model stops requesting tools, passing each result back with its call ID.</dd>
+                    </div>
+                                    <div>
+                        <dt>Payment codes belong to plots, not people</dt>
+                        <dd>A payment code first has to resolve to a plot and then to its current owner. The service layer does this, so every search returns the same shape of result.</dd>
+                    </div>
+                                    <div>
+                        <dt>Groups and communities share number formats</dt>
+                        <dd>A registration number does not reveal which type of owner it belongs to, so the service searches both and combines the matches.</dd>
+                    </div>
+                                    <div>
+                        <dt>Keeping authentication intact</dt>
+                        <dd>Staff use their existing accounts. The Laravel token stays in a cookie that page scripts cannot read, and each request gets its own API client so access is never shared.</dd>
+                    </div>
+                                    <div>
+                        <dt>Remembering the conversation</dt>
+                        <dd>Messages and tool results are saved per staff member, and follow-up questions continue from the previous response.</dd>
+                    </div>
+                            </dl>
+        </section>
+
+        <section>
+            <h4>Technology stack</h4>
+            <dl class="stack">
+                                    <div>
+                        <dt>Frontend</dt>
+                        <dd><ul class="tags">
+            <li>React 19</li>
+            <li>Vite</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Backend</dt>
+                        <dd><ul class="tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>httpx</li>
+            <li>Pydantic</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>AI</dt>
+                        <dd><ul class="tags">
+            <li>OpenAI Responses API</li>
+            <li>Strict tool schemas</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Data</dt>
+                        <dd><ul class="tags">
+            <li>SQLite</li>
+            <li>SQLAlchemy</li>
+            <li>Alembic</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Registry</dt>
+                        <dd><ul class="tags">
+            <li>Laravel API</li>
+            <li>MySQL</li>
+    </ul>
+</dd>
+                    </div>
+                            </dl>
+        </section>
+
+        <section>
+            <h4>My contribution</h4>
+            <p class="prose">I designed the split between the AI service and the registry, and built the Python backend, tool layer, Laravel API integration and React interface.</p>
+        </section>
+
+        <button type="button" class="more-collapse" data-collapse>Show less</button>
+    </div>
+</details>
                     </article>
                     <article class="feature">
             <div class="feature-body">
                 <p class="category">AI application · Student team project</p>
                 <h3>Guelph Solar AI Field-Support Assistant</h3>
-                <p>A RAG application that helps solar technicians find answers in technical documents, with source and page citations. Administrators manage accounts, approved documents and question analytics.</p>
+                <p>An AI field-support assistant that answers solar technicians&#039; questions from approved installation and maintenance manuals. It uses retrieval-augmented generation (RAG) and shows the source document and page behind each answer.</p>
                 <ul class="tags">
             <li>React</li>
             <li>TypeScript</li>
             <li>Python</li>
             <li>FastAPI</li>
             <li>ChromaDB</li>
+            <li>SQLite</li>
             <li>OpenAI API</li>
+            <li>Google Drive API</li>
     </ul>
                             </div>
                             <ol class="flow" aria-label="How Guelph Solar AI Field-Support Assistant works">
@@ -170,36 +404,543 @@
                             <span>The reply points to its source document and page</span>
                         </li>
                                     </ol>
-                                </article>
+                                        <details class="more">
+    <summary><span class="more-open">Read more<span class="sr-only"> about Guelph Solar AI Field-Support Assistant</span></span><span class="more-close">Show less</span></summary>
+
+    <div class="more-body">
+        <section>
+            <h4>Overview</h4>
+            <div class="prose">
+                                    <p>The Guelph Solar assistant helps solar technicians get accurate answers from technical documentation, including installation manuals, maintenance manuals and other approved documents.</p>
+                                    <p>It uses retrieval-augmented generation (RAG). The system first finds the relevant passages in approved documents, then asks a language model to answer from those passages only.</p>
+                            </div>
+        </section>
+
+        <section class="more-pair">
+            <div>
+                <h4>The problem</h4>
+                <p>Technicians in the field have to search long technical manuals for a single setting, procedure or error code. That takes time, and it is easy to open the wrong manual or miss the right page.</p>
+            </div>
+            <div>
+                <h4>The solution</h4>
+                <p>Administrators add approved documents, which are processed and indexed. Technicians ask in natural language and get an answer with document and page references, so they can check it against the manual.</p>
+            </div>
+        </section>
+
+                    <section>
+                <h4>What it does</h4>
+                <ul class="bullets more-columns">
+                                            <li>Streams answers with document and page references</li>
+                                            <li>Imports approved PDFs from Google Drive or by direct upload</li>
+                                            <li>Reads PDF, Word, Excel and CSV documents, with OCR for scanned pages</li>
+                                            <li>Keeps searchable conversation history for each technician</li>
+                                            <li>Collects feedback on answers and shows question analytics to administrators</li>
+                                            <li>Separates administrator and technician permissions</li>
+                                    </ul>
+            </section>
+        
+        
+        
+        <section>
+            <h4>Architecture</h4>
+            <figure class="diagram">
+                                    <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Browser</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>Technician chat</strong>
+                                        <span>React and TypeScript, with streamed answers</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Administrator dashboard</strong>
+                                        <span>Documents, accounts and analytics</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                            <p class="layer-link">JSON API and server-sent events</p>
+                                                        <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">FastAPI backend</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>RAG service</strong>
+                                        <span>Coordinates retrieval and answer generation</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Retriever</strong>
+                                        <span>Embeds the question and searches the index</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Document processing</strong>
+                                        <span>Extraction, OCR, chunking and embedding</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Drive synchronization</strong>
+                                        <span>Imports documents in resumable batches</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                                    <div class="layer-beside">
+                                <p class="layer-name">Used by this layer</p>
+                                <ul class="parts">
+                                                                            <li class="">
+                                            <strong>OpenAI API</strong>
+                                            <span>Writes the answer from retrieved passages</span>
+                                        </li>
+                                                                            <li class="">
+                                            <strong>Google Drive</strong>
+                                            <span>Source of approved documents</span>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                            </div>
+                                            <p class="layer-link">Reads and writes</p>
+                                                        <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Storage</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>ChromaDB</strong>
+                                        <span>Text chunks, embeddings and page metadata</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>SQLite</strong>
+                                        <span>Accounts, documents and conversations</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                                    <figcaption>Document search runs inside the backend. Only the final answer needs an external AI call.</figcaption>
+            </figure>
+            <div class="prose">
+                                    <p>Embeddings are created on the server with a Sentence Transformers model, so indexing a manual or searching for an answer does not depend on a paid external call. OpenAI is used only to write the final answer.</p>
+                                    <p>If no passage is relevant enough, the assistant says the manuals do not cover the question instead of asking the model to guess.</p>
+                            </div>
+        </section>
+
+        <section>
+            <h4>The RAG pipeline</h4>
+                        <div class="lanes lanes-split">
+                                    <div>
+                                                    <h5>Preparing documents</h5>
+                                                <ol class="steps" start="1">
+                                                            <li class="" data-step="1">
+                                    <strong>Collect</strong>
+                                    <span>Approved documents come from Google Drive or an administrator upload.</span>
+                                </li>
+                                                            <li class="" data-step="2">
+                                    <strong>Extract</strong>
+                                    <span>Text is read page by page, with OCR where a page is a scan.</span>
+                                </li>
+                                                            <li class="" data-step="3">
+                                    <strong>Chunk</strong>
+                                    <span>Text is split into overlapping passages that keep their page and section.</span>
+                                </li>
+                                                            <li class="" data-step="4">
+                                    <strong>Embed</strong>
+                                    <span>Each passage becomes a vector that represents its meaning.</span>
+                                </li>
+                                                            <li class="" data-step="5">
+                                    <strong>Store</strong>
+                                    <span>Vectors, text and metadata are saved in ChromaDB.</span>
+                                </li>
+                                                    </ol>
+                    </div>
+                                    <div>
+                                                    <h5>Answering a question</h5>
+                                                <ol class="steps" start="6">
+                                                            <li class="" data-step="6">
+                                    <strong>Ask</strong>
+                                    <span>A technician types a question in natural language.</span>
+                                </li>
+                                                            <li class="" data-step="7">
+                                    <strong>Retrieve</strong>
+                                    <span>Semantic search finds related passages, and exact matching catches error codes.</span>
+                                </li>
+                                                            <li class="" data-step="8">
+                                    <strong>Supply context</strong>
+                                    <span>The best passages are added to the prompt with safety instructions.</span>
+                                </li>
+                                                            <li class="" data-step="9">
+                                    <strong>Answer</strong>
+                                    <span>The model writes a grounded reply with its source documents and pages.</span>
+                                </li>
+                                                    </ol>
+                    </div>
+                            </div>
+        </section>
+
+        <section>
+            <h4>Technical challenges and solutions</h4>
+            <dl class="challenges">
+                                    <div>
+                        <dt>Large PDF manuals</dt>
+                        <dd>Indexing a whole manual at once uses too much memory. Pages are now processed as a stream and embedded in small batches, with limits on file size and page count.</dd>
+                    </div>
+                                    <div>
+                        <dt>Scanned pages</dt>
+                        <dd>Some pages contain images instead of text. The system detects pages with too little text and runs Tesseract OCR on them, within time limits for each page and document.</dd>
+                    </div>
+                                    <div>
+                        <dt>Keeping context in each chunk</dt>
+                        <dd>Splitting text can separate a value from the heading that explains it. Chunks overlap, and each carries its section, page and source file.</dd>
+                    </div>
+                                    <div>
+                        <dt>Finding exact error codes</dt>
+                        <dd>Semantic search can return a similar topic but the wrong code. Exact matches on error codes and technical phrases are combined with the semantic results.</dd>
+                    </div>
+                                    <div>
+                        <dt>Slow answers</dt>
+                        <dd>Early versions tried several AI providers one after another when a call failed. Moving to one provider, with local retrieval and a reused client, removed those sequential calls. Streaming shows the answer as it is written.</dd>
+                    </div>
+                                    <div>
+                        <dt>New documents without code changes</dt>
+                        <dd>Nothing is tied to a particular filename, page or manual. References come from metadata captured during processing, so a new document can be searched as soon as it is indexed.</dd>
+                    </div>
+                                    <div>
+                        <dt>Reliable Google Drive imports</dt>
+                        <dd>A long import can be interrupted. Progress is saved in batches, so an administrator can resume a run instead of starting again.</dd>
+                    </div>
+                            </dl>
+        </section>
+
+        <section>
+            <h4>Technology stack</h4>
+            <dl class="stack">
+                                    <div>
+                        <dt>Frontend</dt>
+                        <dd><ul class="tags">
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Vite</li>
+            <li>Bootstrap</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Backend</dt>
+                        <dd><ul class="tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>SQLAlchemy</li>
+            <li>SQLite</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>AI and search</dt>
+                        <dd><ul class="tags">
+            <li>OpenAI API</li>
+            <li>ChromaDB</li>
+            <li>Sentence Transformers</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Documents</dt>
+                        <dd><ul class="tags">
+            <li>Google Drive API</li>
+            <li>PyMuPDF</li>
+            <li>Tesseract OCR</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Delivery</dt>
+                        <dd><ul class="tags">
+            <li>Docker</li>
+            <li>Railway</li>
+            <li>pytest</li>
+    </ul>
+</dd>
+                    </div>
+                            </dl>
+        </section>
+
+        <section>
+            <h4>My contribution</h4>
+            <p class="prose">This is a student team project. My work covers the RAG pipeline, retrieval improvements, Google Drive synchronization, OCR support, the move to a single AI provider and the deployment setup.</p>
+        </section>
+
+        <button type="button" class="more-collapse" data-collapse>Show less</button>
+    </div>
+</details>
+                    </article>
                     <article class="feature">
             <div class="feature-body">
                 <p class="category">Prototype · Team project</p>
                 <h3>ParentSOS</h3>
-                <p>A MERN application exploring email analysis, calendar integration and AI-assisted information processing, so family information is easier to keep track of.</p>
+                <p>A parent support platform that brings family details, Google Calendar events and Gmail connections into one shared household dashboard. AI email summaries are planned for the next stage.</p>
                 <ul class="tags">
             <li>React</li>
             <li>Node.js</li>
             <li>Express</li>
+            <li>TypeScript</li>
             <li>MongoDB</li>
+            <li>Google OAuth 2.0</li>
             <li>Gmail API</li>
             <li>Google Calendar API</li>
     </ul>
                             </div>
                             <ol class="flow" aria-label="How ParentSOS works">
                                             <li>
-                            <strong>Family email</strong>
-                            <span>A user connects Gmail and chooses which senders matter</span>
+                            <strong>Connect accounts</strong>
+                            <span>A parent links Gmail and Google Calendar and chooses what to include</span>
                         </li>
                                             <li>
-                            <strong>Key information</strong>
-                            <span>Exploring AI to pick out dates and details</span>
+                            <strong>Share a household</strong>
+                            <span>Family profiles are managed together with a co-parent</span>
                         </li>
                                             <li>
-                            <strong>Shared calendar</strong>
-                            <span>Events are managed through Google Calendar</span>
+                            <strong>See what is coming up</strong>
+                            <span>The dashboard shows events from the selected calendars</span>
                         </li>
                                     </ol>
-                                </article>
+                                        <details class="more">
+    <summary><span class="more-open">Read more<span class="sr-only"> about ParentSOS</span></span><span class="more-close">Show less</span></summary>
+
+    <div class="more-body">
+        <section>
+            <h4>Overview</h4>
+            <div class="prose">
+                                    <p>ParentSOS is a platform designed to help parents manage the important information that reaches them through email and calendars. It brings a household, its members and their schedule into one place.</p>
+                                    <p>The current version is a working prototype. Accounts, households, and the Gmail and Google Calendar connections are built. AI analysis of email is the next stage and is not yet available.</p>
+                            </div>
+        </section>
+
+        <section class="more-pair">
+            <div>
+                <h4>The problem</h4>
+                <p>School notices, appointments and activity details arrive in different inboxes and calendars. Parents have to piece them together, and both parents may not see the same information.</p>
+            </div>
+            <div>
+                <h4>The solution</h4>
+                <p>Parents connect the Google accounts they choose and share one household. A central dashboard shows family profiles, connected accounts and upcoming events.</p>
+            </div>
+        </section>
+
+        
+                    <section class="more-pair">
+                                    <div>
+                        <h4>Working in the prototype</h4>
+                        <ul class="bullets">
+                                                            <li>Email and password accounts, plus Google sign-in</li>
+                                                            <li>Households, family profiles and co-parent invitations</li>
+                                                            <li>Gmail connection with sender discovery, labels and saved preferences</li>
+                                                            <li>Google Calendar viewing, plus creating, editing and deleting events</li>
+                                                            <li>Dashboard with upcoming events from the selected calendars</li>
+                                                    </ul>
+                    </div>
+                                    <div>
+                        <h4>Planned</h4>
+                        <ul class="bullets">
+                                                            <li>AI summaries of email with the Google Gemini API</li>
+                                                            <li>Finding dates, deadlines and actions inside messages</li>
+                                                            <li>Scheduled daily and weekly family summaries</li>
+                                                            <li>Document upload and analysis</li>
+                                                            <li>Shared task management</li>
+                                                    </ul>
+                    </div>
+                            </section>
+        
+                    <section>
+                <h4>Screenshot</h4>
+                <div class="gallery more-gallery">
+                                            <button type="button" class="gallery-main" data-gallery-open data-index="0" aria-label="Enlarge ParentSOS screenshot 1">
+                            <img src="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/parentsos.webp" data-full="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/parentsos.webp" alt="ParentSOS screenshot 1" loading="lazy" width="1600" height="900">
+                        </button>
+                                    </div>
+            </section>
+        
+        <section>
+            <h4>Architecture</h4>
+            <figure class="diagram">
+                                    <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Browser</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>React frontend</strong>
+                                        <span>Dashboard, calendar, family and account pages</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                            <p class="layer-link">JSON API with a session cookie</p>
+                                                        <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Node.js and Express backend</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>Accounts and sessions</strong>
+                                        <span>Sign-in, email verification and password reset</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Household service</strong>
+                                        <span>Members, invitations and shared access</span>
+                                    </li>
+                                                                    <li class="">
+                                        <strong>Google connections</strong>
+                                        <span>OAuth consent and encrypted tokens</span>
+                                    </li>
+                                                                    <li class="planned">
+                                        <strong>Email analysis <em>Planned</em></strong>
+                                        <span>Summaries and action items</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                                    <div class="layer-beside">
+                                <p class="layer-name">Used by this layer</p>
+                                <ul class="parts">
+                                                                            <li class="">
+                                            <strong>Gmail API</strong>
+                                            <span>Senders and labels</span>
+                                        </li>
+                                                                            <li class="">
+                                            <strong>Google Calendar API</strong>
+                                            <span>Calendars and events</span>
+                                        </li>
+                                                                            <li class="planned">
+                                            <strong>Google Gemini API <em>Planned</em></strong>
+                                            <span>Email analysis</span>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                            </div>
+                                            <p class="layer-link">Mongoose</p>
+                                                        <div class="layer">
+                        <div class="layer-main">
+                            <p class="layer-name">Database</p>
+                            <ul class="parts">
+                                                                    <li class="">
+                                        <strong>MongoDB</strong>
+                                        <span>Accounts, households, connections, preferences and sessions</span>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                                    <figcaption>Dashed boxes are planned. Everything else is part of the current prototype.</figcaption>
+            </figure>
+            <div class="prose">
+                                    <p>The browser never talks to Google&#039;s data APIs directly. The Express backend holds the connections, checks who owns them and returns only what the page needs.</p>
+                                    <p>Gmail and Calendar are separate connections, so a parent can share a calendar without giving access to email. Keeping AI behind the same backend means it can be added without changing how accounts or permissions work.</p>
+                            </div>
+        </section>
+
+        <section>
+            <h4>How a parent uses it</h4>
+                        <div class="lanes">
+                                    <div>
+                                                <ol class="steps" start="1">
+                                                            <li class="" data-step="1">
+                                    <strong>Create an account</strong>
+                                    <span>Register by email or sign in with Google.</span>
+                                </li>
+                                                            <li class="" data-step="2">
+                                    <strong>Set up a household</strong>
+                                    <span>Add family members and invite a co-parent.</span>
+                                </li>
+                                                            <li class="" data-step="3">
+                                    <strong>Connect Google</strong>
+                                    <span>Approve Gmail or Calendar access through OAuth 2.0.</span>
+                                </li>
+                                                            <li class="" data-step="4">
+                                    <strong>Choose what matters</strong>
+                                    <span>Select the calendars, senders and labels to use.</span>
+                                </li>
+                                                            <li class="" data-step="5">
+                                    <strong>See it together</strong>
+                                    <span>Upcoming events and family details appear on the dashboard.</span>
+                                </li>
+                                                            <li class="planned" data-step="6">
+                                    <strong>Get AI summaries <em>Planned</em></strong>
+                                    <span>Gemini will pick out key details from email.</span>
+                                </li>
+                                                    </ol>
+                    </div>
+                            </div>
+        </section>
+
+        <section>
+            <h4>Technical challenges and solutions</h4>
+            <dl class="challenges">
+                                    <div>
+                        <dt>Handling Google access safely</dt>
+                        <dd>Access to a parent&#039;s inbox is sensitive. OAuth tokens are encrypted before storage, and calendar changes need a separate permission from reading.</dd>
+                    </div>
+                                    <div>
+                        <dt>Sharing without oversharing</dt>
+                        <dd>Co-parents share a household, but each person&#039;s Google accounts stay their own. The backend checks household membership and ownership on every request.</dd>
+                    </div>
+                                    <div>
+                        <dt>Limiting what is read from email</dt>
+                        <dd>The prototype reads sender and label information from Gmail and does not analyse message content. That keeps data use small until the AI stage is designed properly.</dd>
+                    </div>
+                                    <div>
+                        <dt>Making OAuth recoverable</dt>
+                        <dd>Permission windows can be closed, blocked or refused. The interface detects these cases and gives the parent a clear way to try again.</dd>
+                    </div>
+                            </dl>
+        </section>
+
+        <section>
+            <h4>Technology stack</h4>
+            <dl class="stack">
+                                    <div>
+                        <dt>Frontend</dt>
+                        <dd><ul class="tags">
+            <li>React</li>
+            <li>Vite</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Backend</dt>
+                        <dd><ul class="tags">
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>TypeScript</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Data</dt>
+                        <dd><ul class="tags">
+            <li>MongoDB</li>
+            <li>Mongoose</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Google</dt>
+                        <dd><ul class="tags">
+            <li>OAuth 2.0</li>
+            <li>Gmail API</li>
+            <li>Google Calendar API</li>
+    </ul>
+</dd>
+                    </div>
+                                    <div>
+                        <dt>Planned</dt>
+                        <dd><ul class="tags">
+            <li>Google Gemini API</li>
+    </ul>
+</dd>
+                    </div>
+                            </dl>
+        </section>
+
+        <section>
+            <h4>My contribution</h4>
+            <p class="prose">This is a team project. My work centres on the React frontend and connecting it to the backend, including sign-in, the Google account connections, the dashboard and the calendar.</p>
+        </section>
+
+        <button type="button" class="more-collapse" data-collapse>Show less</button>
+    </div>
+</details>
+                    </article>
     
     <div class="project-grid">
                                 <article class="project">
@@ -264,7 +1005,9 @@
                                     <div class="gallery">
                         <button type="button" class="gallery-main" data-gallery-open data-index="0" aria-label="View Mandera Revenue Collection Management System screenshots">
                             <img src="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/mandera-revenue-collection-management-system.webp" data-full="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/mandera-revenue-collection-management-system.webp" alt="Mandera Revenue Collection Management System screenshot" loading="lazy" width="1600" height="904">
+                                                            <span class="gallery-count">2 screenshots</span>
                                                     </button>
+                                                    <span hidden data-full="https://ibrahimkhalif5.github.io/ibrahim-khalif-portfolio/images/projects/mandera-revenue-collection-management-system-1.webp"></span>
                                             </div>
                                 <div class="project-body">
                     <p class="category">Government / Revenue Technology</p>
@@ -327,33 +1070,55 @@
     <div class="wrap">
         <header class="section-head">
             <h2>Experience</h2>
-                            <p>Production software that runs real organizations. My experience spans the design, development, and operation of systems relied on daily by public institutions, where correctness, reliability, and security are non negotiable.</p>
+                            <p>I have managed, developed and supported the systems a county government relies on for revenue, land records, healthcare and public information.</p>
                     </header>
         <article class="job">
             <div class="job-head">
                 <h3>Assistant Director – ICT Systems and Applications</h3>
                 <p>Mandera County Government</p>
                                     <p class="muted">Department of Revenue Services</p>
-                                            </div>
+                                                    <p class="muted">2020 – August 2026</p>
+                            </div>
             <div>
-                <ul class="bullets">
-                                            <li>Managed and supported county wide ICT systems, ensuring reliability across revenue collection, land registry, and municipal operations</li>
-                                            <li>Contributed to the development of the county revenue management system, using Laravel and Vue.js to streamline tax collection and reporting</li>
-                                            <li>Deployed and configured POS terminals for revenue collection points, integrating M-Pesa and USSD payment channels</li>
-                                            <li>Administered databases and applications, managing MySQL instances serving government operations</li>
-                                            <li>Built and maintained government web platforms for internal operations and public facing services</li>
-                                            <li>Provided technical support, user training, and troubleshooting for county staff across departments</li>
-                                            <li>Integrated third party payment systems and REST APIs to connect revenue operations with financial infrastructure</li>
-                                    </ul>
-                <ul class="tags">
+                <p class="job-summary">Managed, supported and improved the applications and databases used across the county, with a focus on moving revenue collection from manual records to computerized workflows.</p>
+                                    <h4>Revenue systems and automation</h4>
+                    <ul class="bullets">
+                                                    <li>Contributed to the development, administration and improvement of the County Revenue Management System</li>
+                                                    <li>Supported the move from manual revenue records to computerized workflows, improving how transactions are recorded and tracked</li>
+                                                    <li>Monitored, reconciled and verified transactions to identify incorrect entries, duplicates, missing records and other discrepancies</li>
+                                                    <li>Followed up and helped correct transaction issues, improving data accuracy and accountability</li>
+                                                    <li>Improved management access to revenue reports and operational information</li>
+                                            </ul>
+                                    <h4>Database and application administration</h4>
+                    <ul class="bullets">
+                                                    <li>Managed and maintained MySQL and other application databases behind county services</li>
+                                                    <li>Monitored data integrity, system availability and application performance</li>
+                                                    <li>Supported data validation, backup and recovery</li>
+                                                    <li>Administered government applications and their supporting infrastructure</li>
+                                            </ul>
+                                    <h4>Systems integration and development</h4>
+                    <ul class="bullets">
+                                                    <li>Developed and maintained applications with Laravel, PHP, Vue.js, JavaScript, MySQL and REST APIs</li>
+                                                    <li>Supported M-Pesa, USSD, banking and other payment integrations, and configured POS terminals at revenue collection points</li>
+                                                    <li>Maintained the revenue system, Land Registry, County Assembly website and hospital EMR</li>
+                                                    <li>Coordinated system improvements and resolved technical faults</li>
+                                            </ul>
+                                    <h4>ICT leadership and operations</h4>
+                    <ul class="bullets">
+                                                    <li>Coordinated technical support and user training for staff across departments</li>
+                                                    <li>Worked with departmental teams to improve business processes through technology</li>
+                                                    <li>Supported the reliability, security and continuity of government systems</li>
+                                            </ul>
+                                <ul class="tags">
             <li>Laravel</li>
-            <li>Vue.js</li>
             <li>PHP</li>
-            <li>MySQL</li>
+            <li>Vue.js</li>
             <li>JavaScript</li>
+            <li>MySQL</li>
             <li>REST APIs</li>
+            <li>M-Pesa</li>
+            <li>USSD</li>
             <li>POS Systems</li>
-            <li>Cloud Deployment</li>
     </ul>
             </div>
         </article>
@@ -371,7 +1136,7 @@
             </div>
                     <div>
                 <dt>Languages</dt>
-                <dd>PHP, JavaScript, Python, SQL, HTML, CSS</dd>
+                <dd>PHP, JavaScript, TypeScript, Python, SQL, HTML, CSS</dd>
             </div>
                     <div>
                 <dt>Frameworks</dt>
@@ -383,7 +1148,7 @@
             </div>
                     <div>
                 <dt>APIs &amp; Backend</dt>
-                <dd>REST APIs, Node.js, Axios, Laravel API, Django REST Framework</dd>
+                <dd>REST APIs, Node.js, Axios, Laravel API, Google APIs and OAuth 2.0, Payment integrations (M-Pesa, USSD), Django REST Framework</dd>
             </div>
                     <div>
                 <dt>Tools &amp; Platforms</dt>
